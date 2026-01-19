@@ -49,7 +49,7 @@
 - 已配置 doubao-image skill
 
 **依赖**：
-- [doubao-image skill](https://github.com/你的用户名/claude-code-skills/tree/main/doubao-image)
+- [doubao-image skill](./doubao-image)（已包含在本仓库中）
 
 **使用方法**：
 ```
@@ -75,7 +75,7 @@
 ### 步骤 1：下载 Skills
 
 **方式 1：直接下载**
-1. 下载 `xiaohongshu-publisher` 和 `xiaohongshuzidong` 两个文件夹
+1. 下载本仓库所有文件夹
 2. 复制到 `C:\Users\你的用户名\.claude\skills\` 目录
 
 **方式 2：Git Clone**
@@ -84,6 +84,7 @@ cd C:\Users\你的用户名\.claude\skills
 git clone https://github.com/wangdalan273/xiaohongshu-auto-generator.git temp
 mv temp/xiaohongshu-publisher .
 mv temp/xiaohongshuzidong .
+mv temp/doubao-image .
 rm -rf temp
 ```
 
@@ -102,7 +103,21 @@ description: ...保存到 你的路径/文章名/ 文件夹。
 
 ### 步骤 4：配置 doubao-image（仅 xiaohongshu-auto 需要）
 
-如果使用自动生图版本，需要先安装 [doubao-image skill](https://github.com/wangdalan273/claude-code-skills/tree/main/doubao-image)。
+如果使用自动生图版本，需要配置 doubao-image skill。
+
+**详细配置步骤**：查看 [doubao-image 配置指南](./doubao-image/CONFIGURATION.md)
+
+**快速配置**：
+1. 注册火山引擎：https://console.volcengine.com/ark
+2. 创建 API Key
+3. 在 `doubao-image` 目录下创建 `config.json`：
+   ```json
+   {
+     "api_key": "你的API_KEY"
+   }
+   ```
+
+**免费额度**：豆包提供 200 张免费图片，足够测试使用。
 
 ---
 
@@ -159,6 +174,19 @@ Skills 已内置以下规则：
 
 **A**：编辑 `references/image-standards.md`，修改风格描述。
 
+### Q4：doubao-image 提示 API Key 无效？
+
+**A**：请检查：
+1. API Key 是否完整复制
+2. 是否已激活火山引擎账号
+3. 是否有可用额度
+
+详细说明：[doubao-image 配置指南](./doubao-image/CONFIGURATION.md)
+
+### Q5：不想配置 API Key 怎么办？
+
+**A**：使用 `xiaohongshu`（手动生图版），只生成提示词，手动复制到豆包/即梦生图。
+
 ---
 
 ## 技术架构
@@ -174,12 +202,23 @@ Claude Code Skills 采用「渐进式披露」设计：
 ### 文件结构
 
 ```
-xiaohongshu-publisher/
-├── SKILL.md                    # Skill 主文件
-└── references/
-    ├── content-templates.md    # 文案模板
-    ├── image-standards.md      # 配图标准
-    └── checklist-template.md   # 检查清单模板
+xiaohongshu-auto-generator/
+├── xiaohongshu-publisher/       # 手动生图版 skill
+│   ├── SKILL.md                 # Skill 主文件
+│   └── references/
+│       ├── content-templates.md # 文案模板
+│       ├── image-standards.md   # 配图标准
+│       └── checklist-template.md# 检查清单模板
+├── xiaohongshuzidong/           # 自动生图版 skill
+│   ├── SKILL.md                 # Skill 主文件
+│   └── references/
+│       └── ...（同上）
+└── doubao-image/                # 豆包生图 skill
+    ├── SKILL.md                 # Skill 主文件
+    ├── CONFIGURATION.md         # 配置指南
+    ├── config.example.json      # 配置示例
+    └── scripts/
+        └── generate_image.py    # 生图脚本
 ```
 
 ---

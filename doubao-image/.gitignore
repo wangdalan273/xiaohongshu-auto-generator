@@ -1,0 +1,10 @@
+# Ignore actual API key configuration
+config.json
+
+# Keep example file
+!config.example.json
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
